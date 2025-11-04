@@ -1,0 +1,57 @@
+# Default Configuration for Healthcare RL Project
+
+# Random seed for reproducibility
+seed: 42
+
+# Environment configuration
+environment:
+  type: healthcare  # healthcare, continuous_healthcare, gymnasium
+  params:
+    max_episode_steps: 50
+    treatment_success_prob: 0.8
+    deterioration_prob: 0.5
+    treatment_cost: 2.0
+
+# Agent configuration
+agent:
+  type: ppo  # ppo, sac, td3, dqn, a2c, q_learning, policy_gradient
+  policy: MlpPolicy
+  learning_rate: 3e-4
+  gamma: 0.99
+  
+  # PPO specific parameters
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+# Training configuration
+training:
+  total_timesteps: 100000
+  eval_freq: 10000
+  save_freq: 50000
+  
+  # For custom agents
+  episodes: 1000
+  max_steps: 1000
+
+# Logging configuration
+logging:
+  use_wandb: false
+  use_tensorboard: true
+  log_level: INFO
+  
+# Model saving
+model:
+  save_path: models/
+  checkpoint_freq: 10000
+  
+# Evaluation
+evaluation:
+  n_eval_episodes: 10
+  eval_freq: 10000
+  deterministic: true

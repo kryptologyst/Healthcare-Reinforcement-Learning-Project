@@ -1,0 +1,34 @@
+# PPO Configuration for Healthcare RL
+
+seed: 42
+
+environment:
+  type: healthcare
+  params:
+    max_episode_steps: 50
+    treatment_success_prob: 0.8
+    deterioration_prob: 0.5
+    treatment_cost: 2.0
+
+agent:
+  type: ppo
+  policy: MlpPolicy
+  learning_rate: 3e-4
+  gamma: 0.99
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+training:
+  total_timesteps: 200000
+  eval_freq: 10000
+  save_freq: 50000
+
+logging:
+  use_wandb: false
+  use_tensorboard: true

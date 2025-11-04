@@ -1,0 +1,32 @@
+# SAC Configuration for Continuous Healthcare RL
+
+seed: 42
+
+environment:
+  type: continuous_healthcare
+  params:
+    max_episode_steps: 50
+
+agent:
+  type: sac
+  policy: MlpPolicy
+  learning_rate: 3e-4
+  gamma: 0.99
+  buffer_size: 100000
+  learning_starts: 100
+  batch_size: 256
+  tau: 0.005
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+  target_update_interval: 1
+  target_entropy: auto
+
+training:
+  total_timesteps: 200000
+  eval_freq: 10000
+  save_freq: 50000
+
+logging:
+  use_wandb: false
+  use_tensorboard: true
